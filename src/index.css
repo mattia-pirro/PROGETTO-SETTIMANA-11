@@ -1,3 +1,55 @@
 body {
   min-width: 375px;
+  background: linear-gradient(90deg, #1f5a35 0%, #133822 45%, #0b1a11 100%);
+}
+
+.bg-spotify {
+  background-color: #1db954 !important;
+}
+
+.text-spotify {
+  color: #1db954 !important;
+}
+
+.sidebar-link {
+  color: #b3b3b3 !important;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  color: #fff !important;
+}
+
+.player-range::-webkit-slider-thumb {
+  background-color: #1db954;
+  transition: none;
+}
+
+.player-range::-moz-range-thumb {
+  background-color: #1db954;
+  transition: none;
+}
+
+.player-range::-webkit-slider-thumb:active {
+  background-color: #1db954;
+}
+
+.player-range::-moz-range-thumb:active {
+  background-color: #1db954;
+}
+
+.player-range:focus::-webkit-slider-thumb {
+  box-shadow: none;
+}
+
+.player-range:focus::-moz-range-thumb {
+  box-shadow: none;
+}
+
+.player-range::-webkit-slider-runnable-track {
+  background-color: #4d4d4d;
+}
+
+.player-range::-moz-range-track {
+  background-color: #4d4d4d;
 }
