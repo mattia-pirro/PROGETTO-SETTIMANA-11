@@ -10,7 +10,7 @@ function MyAlbum({ album }) {
   return (
     <div className="hover-border" role="button" onClick={handleClick}>
       <img src={album.cover_medium} alt={album.title} className="w-100 rounded" />
-      <p className="fw-bold text-truncate mt-2 mb-0">{album.title}</p>
+      <p className="card-name fw-bold text-truncate mt-2 mb-0">{album.title}</p>
       <Link
         to={`/artista/${album.artist.id}`}
         className="artist-link small text-secondary text-decoration-none"

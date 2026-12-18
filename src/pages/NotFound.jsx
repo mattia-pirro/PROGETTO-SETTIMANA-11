@@ -1,5 +1,11 @@
+import notFound from '../assets/notfound.png'
+
 function NotFound() {
-  return <h1>Pagina non trovata</h1>
+  return (
+    <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '70vh' }}>
+      <img src={notFound} alt="Pagina non trovata" className="img-fluid" style={{ maxWidth: '500px' }} />
+    </div>
+  )
 }
 
 export default NotFound

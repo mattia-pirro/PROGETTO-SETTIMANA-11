@@ -1,3 +1,7 @@
+html {
+  overflow-y: scroll;
+}
+
 body {
   min-width: 375px;
   background: linear-gradient(90deg, #1f5a35 0%, #133822 45%, #0b1a11 100%);
@@ -18,6 +22,40 @@ body {
 .sidebar-link:hover,
 .sidebar-link.active {
   color: #fff !important;
+}
+
+.player {
+  left: 220px;
+}
+
+.menu-button {
+  display: none !important;
+}
+
+@media (max-width: 936px) {
+  .sidebar {
+    display: none !important;
+  }
+
+  .player {
+    left: 0;
+  }
+
+  .menu-button {
+    display: inline-block !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .main-navbar {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .navbar-buttons {
+    gap: 0.5rem !important;
+  }
 }
 
 .player-range::-webkit-slider-thumb {
@@ -54,6 +92,39 @@ body {
   background-color: #4d4d4d;
 }
 
+.sidebar-favourite {
+  color: #fff;
+}
+
+.sidebar-favourite:hover {
+  color: #1db954;
+}
+
+.sidebar-favourite:active,
+.sidebar-favourite:focus-visible {
+  color: #1db954 !important;
+  box-shadow: none !important;
+}
+
+.sidebar-tooltip {
+  opacity: 1 !important;
+}
+
+.sidebar-tooltip .tooltip-inner {
+  background-color: #1db954;
+  color: #000;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50rem;
+  padding: 5px 14px;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.sidebar-tooltip .tooltip-arrow {
+  display: none;
+}
+
 .track-overlay {
   opacity: 0;
 }
@@ -64,6 +135,10 @@ body {
 
 .hover-border:hover img {
   outline: 2px solid #1db954;
+}
+
+.hover-border:hover .card-name {
+  color: #1db954;
 }
 
 .artist-link:hover {

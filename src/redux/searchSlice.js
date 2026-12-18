@@ -9,7 +9,7 @@ export const searchTracks = createAsyncThunk('search/fetch', async (query, { sig
 
 const searchSlice = createSlice({
   name: 'search',
-  initialState: { list: [], isLoading: false, error: null },
+  initialState: { list: [], query: null, isLoading: false, error: null },
   reducers: {},
   extraReducers: (builder) => {
     builder
@@ -20,6 +20,7 @@ const searchSlice = createSlice({
       .addCase(searchTracks.fulfilled, (state, action) => {
         state.isLoading = false
         state.list = action.payload
+        state.query = action.meta.arg
       })
       .addCase(searchTracks.rejected, (state, action) => {
         if (action.meta.aborted) {

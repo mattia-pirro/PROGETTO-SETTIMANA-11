@@ -5,17 +5,15 @@ import MyPlayer from './Player'
 
 function Layout() {
   return (
-    <div className="d-flex vh-100 text-white">
+    <div className="d-flex text-white">
       <MySidebar />
-      <div className="d-flex flex-column flex-grow-1 overflow-hidden">
-        <main className="flex-grow-1 overflow-auto">
-          <MyNavbar />
-          <div className="p-4">
-            <Outlet />
-          </div>
+      <div className="flex-grow-1" style={{ minWidth: 0 }}>
+        <MyNavbar />
+        <main className="px-4 pt-4 overflow-x-hidden" style={{ marginBottom: '90px' }}>
+          <Outlet />
         </main>
-        <MyPlayer />
       </div>
+      <MyPlayer />
     </div>
   )
 }

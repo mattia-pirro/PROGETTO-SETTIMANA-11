@@ -4,7 +4,7 @@ import { Shuffle, SkipStartFill, PlayCircleFill, SkipEndFill, Repeat, VolumeUpFi
 function MyPlayer() {
   return (
     <footer
-      className="d-flex align-items-center gap-3 px-4 flex-shrink-0"
+      className="player fixed-bottom d-flex align-items-center gap-3 px-4"
       style={{ backgroundColor: '#181818', height: '90px' }}
     >
       <div className="d-flex align-items-center gap-3" style={{ flex: 1, minWidth: 0 }}>
