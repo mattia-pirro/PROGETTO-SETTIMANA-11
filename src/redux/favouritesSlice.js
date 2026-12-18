@@ -12,8 +12,23 @@ const favouritesSlice = createSlice({
     removeFavourite: (state, action) => {
       state.list = state.list.filter((track) => track.id !== action.payload)
     },
+    clearFavourites: (state) => {
+      state.list = []
+    },
   },
 })
 
-export const { addFavourite, removeFavourite } = favouritesSlice.actions
+export const selectFavourites = (state) => state.favourites.list
+
+export const selectFavouritesCount = (state) => state.favourites.list.length
+
+export const selectTotalDuration = (state) => {
+  let total = 0
+  state.favourites.list.forEach((track) => {
+    total = total + track.duration
+  })
+  return total
+}
+
+export const { addFavourite, removeFavourite, clearFavourites } = favouritesSlice.actions
 export default favouritesSlice.reducer

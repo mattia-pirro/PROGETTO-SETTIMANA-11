@@ -5,7 +5,7 @@ import { playQueue } from '../redux/playerSlice'
 import { fetchGenre } from '../redux/recentSlice'
 import { formatDuration } from '../api/helpers'
 
-function MyTrackRow({ track, number, queue }) {
+function MyTrackRow({ track, number, queue, showCover }) {
   const dispatch = useDispatch()
 
   const handleClick = () => {
@@ -14,11 +14,26 @@ function MyTrackRow({ track, number, queue }) {
     dispatch(fetchGenre(track))
   }
 
+  let cover = null
+  let rowClass = 'track-row d-flex align-items-center gap-3 px-3 py-1 rounded small'
+  if (showCover) {
+    cover = (
+      <img
+        src={track.album.cover_small}
+        alt={track.title}
+        className="rounded"
+        style={{ width: '48px', height: '48px' }}
+      />
+    )
+    rowClass = 'track-row d-flex align-items-center gap-3 px-3 py-2 rounded'
+  }
+
   return (
-    <li className="track-row d-flex align-items-center gap-3 px-3 py-1 rounded small" role="button" onClick={handleClick}>
+    <li className={rowClass} role="button" onClick={handleClick}>
       <span className="text-secondary text-end" style={{ width: '24px' }}>
         {number}
       </span>
+      {cover}
       <div className="flex-grow-1" style={{ minWidth: 0 }}>
         <p className="card-name fw-bold text-truncate mb-0">{track.title}</p>
         <Link
