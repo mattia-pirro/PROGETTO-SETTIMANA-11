@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { DEEZER_URL, checkData } from '../api/config'
 
 export const searchTracks = createAsyncThunk('search/fetch', async (query, { signal }) => {
-  const response = await fetch(`${DEEZER_URL}/search?q=${encodeURIComponent(query)}&limit=12`, { signal })
+  const response = await fetch(`${DEEZER_URL}/search?q=${encodeURIComponent(query)}&limit=50`, { signal })
   const data = await checkData(response)
   return data.data
 })

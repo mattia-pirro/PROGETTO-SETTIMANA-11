@@ -54,10 +54,23 @@ body {
   background-color: #4d4d4d;
 }
 
-.track-play {
+.track-overlay {
   opacity: 0;
 }
 
-.track-card:hover .track-play {
+.track-card:hover .track-overlay {
   opacity: 1;
+}
+
+.hover-border:hover img {
+  outline: 2px solid #1db954;
+}
+
+.artist-link:hover {
+  text-decoration: underline !important;
+}
+
+.search-input:focus {
+  border-color: #1db954;
+  box-shadow: 0 0 0 0.25rem rgba(29, 185, 84, 0.35);
 }

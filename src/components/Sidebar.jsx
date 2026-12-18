@@ -11,6 +11,8 @@ function MySidebar() {
   const favourites = useSelector((state) => state.favourites.list)
   const dispatch = useDispatch()
 
+  const lastFavourites = favourites.slice(-12).reverse()
+
   const toggleOpen = () => {
     setOpen(!open)
   }
@@ -27,7 +29,7 @@ function MySidebar() {
     } else {
       content = (
         <ul className="list-unstyled mt-2 mb-0 d-flex flex-column gap-2">
-          {favourites.map((track) => (
+          {lastFavourites.map((track) => (
             <li key={track.id} className="d-flex align-items-center justify-content-between gap-2 small">
               <span className="text-truncate">
                 {track.title} - {track.artist.name}

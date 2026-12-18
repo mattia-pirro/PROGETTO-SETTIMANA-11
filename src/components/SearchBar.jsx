@@ -7,7 +7,7 @@ function SearchBar({ query, setQuery, handleSubmit }) {
         type="search"
         placeholder="Cosa vuoi ascoltare?"
         aria-label="Cerca un brano, un album o un artista"
-        className="rounded-pill px-4 py-2"
+        className="search-input rounded-pill px-4 py-2"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
