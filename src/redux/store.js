@@ -4,6 +4,7 @@ import searchReducer from './searchSlice'
 import homeReducer from './homeSlice'
 import playerReducer from './playerSlice'
 import recentReducer from './recentSlice'
+import { queryApi } from './queryApi'
 
 const STORAGE_KEY = 'spotify_state'
 
@@ -36,7 +37,9 @@ const store = configureStore({
     home: homeReducer,
     player: playerReducer,
     recent: recentReducer,
+    [queryApi.reducerPath]: queryApi.reducer,
   },
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(queryApi.middleware),
   preloadedState: loadState(),
 })
 

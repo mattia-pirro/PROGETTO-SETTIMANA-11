@@ -141,6 +141,23 @@ body {
   color: #1db954;
 }
 
+.track-row:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.track-row:hover .card-name {
+  color: #1db954;
+}
+
+.play-button:hover,
+.play-button:active {
+  color: #169c46 !important;
+}
+
+.bio-text {
+  white-space: pre-line;
+}
+
 .artist-link:hover {
   text-decoration: underline !important;
 }

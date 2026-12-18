@@ -1,4 +1,5 @@
 export const DEEZER_URL = 'https://striveschool-api.herokuapp.com/api/deezer'
+export const AUDIODB_URL = 'https://www.theaudiodb.com/api/v1/json/123'
 
 export const checkData = async (response) => {
   if (!response.ok) {

@@ -66,3 +66,18 @@ export const sortArtists = (artists, sort) => {
   }
   return artists
 }
+
+export const formatDuration = (seconds) => {
+  const minutes = Math.floor(seconds / 60)
+  const rest = seconds % 60
+  return `${minutes}:${String(rest).padStart(2, '0')}`
+}
+
+export const formatTotalDuration = (seconds) => {
+  const hours = Math.floor(seconds / 3600)
+  const minutes = Math.floor((seconds % 3600) / 60)
+  if (hours > 0) {
+    return `${hours} h ${minutes} min`
+  }
+  return `${minutes} min`
+}
