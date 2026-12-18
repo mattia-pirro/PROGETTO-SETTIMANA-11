@@ -1,9 +1,9 @@
-import { useEffect } from 'react'
-import { Col, Row } from 'react-bootstrap'
+import { useEffect, useState } from 'react'
+import { Button, Col, Row } from 'react-bootstrap'
 import { useSearchParams } from 'react-router'
 import { useDispatch, useSelector } from 'react-redux'
-import { searchTracks } from '../redux/searchSlice'
-import { getAlbums, getArtists } from '../api/helpers'
+import { fetchAlbumDurations, searchTracks } from '../redux/searchSlice'
+import { getAlbums, getArtists, sortAlbums, sortArtists, sortTracks } from '../api/helpers'
 import MyTrack from '../components/Track'
 import MyAlbum from '../components/Album'
 import MyArtist from '../components/Artist'
@@ -16,6 +16,8 @@ function Search() {
   const query = searchParams.get('q')
   const { list, isLoading, error } = useSelector((state) => state.search)
   const searchedQuery = useSelector((state) => state.search.query)
+  const albumDurations = useSelector((state) => state.search.albumDurations)
+  const [sort, setSort] = useState('relevance')
   const dispatch = useDispatch()
 
   useEffect(() => {
@@ -31,15 +33,34 @@ function Search() {
     return abortSearch
   }, [query, dispatch])
 
+  const albumIds = getAlbums(list)
+    .map((album) => album.id)
+    .filter((id) => albumDurations[id] === undefined)
+    .join(',')
+
+  useEffect(() => {
+    if (sort !== 'duration' || albumIds === '') {
+      return
+    }
+    dispatch(fetchAlbumDurations(albumIds.split(',')))
+  }, [sort, albumIds, dispatch])
+
   if (!isLoading && !error && searchedQuery === query && list.length === 0) {
     return <NotFound />
   }
 
-  const tracks = list.slice(0, 12)
-  const albums = getAlbums(list)
-  const artists = getArtists(list)
+  const tracks = sortTracks(list.slice(0, 12), sort)
+  const albums = sortAlbums(getAlbums(list), sort, albumDurations)
+  const artists = sortArtists(getArtists(list), sort)
+
+  const sortOptions = [
+    { value: 'relevance', label: 'Rilevanza' },
+    { value: 'title', label: 'Titolo' },
+    { value: 'duration', label: 'Durata' },
+  ]
 
   let content
+  let sortButtons = null
 
   if (!query) {
     content = <p className="text-secondary">Scrivi qualcosa nella barra di ricerca.</p>
@@ -48,6 +69,23 @@ function Search() {
   } else if (error) {
     content = <MyAlert message={error} />
   } else {
+    sortButtons = (
+      <div className="d-flex gap-2">
+        {sortOptions.map((option) => {
+          let className = 'rounded-pill fw-bold px-3'
+          let variant = 'dark'
+          if (option.value === sort) {
+            className = 'rounded-pill fw-bold px-3 bg-spotify text-black border-0'
+            variant = 'success'
+          }
+          return (
+            <Button key={option.value} size="sm" variant={variant} className={className} onClick={() => setSort(option.value)}>
+              {option.label}
+            </Button>
+          )
+        })}
+      </div>
+    )
     content = (
       <>
         <section className="mb-5">
@@ -91,7 +129,10 @@ function Search() {
 
   return (
     <>
-      <h1 className="fw-bold mb-4">{title}</h1>
+      <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <h1 className="fw-bold m-0">{title}</h1>
+        {sortButtons}
+      </div>
       {content}
     </>
   )

@@ -39,3 +39,30 @@ export const getTopGenres = (recent) => {
   })
   return genres.slice(0, 2)
 }
+
+export const sortTracks = (tracks, sort) => {
+  if (sort === 'title') {
+    return tracks.toSorted((a, b) => a.title.localeCompare(b.title))
+  }
+  if (sort === 'duration') {
+    return tracks.toSorted((a, b) => a.duration - b.duration)
+  }
+  return tracks
+}
+
+export const sortAlbums = (albums, sort, albumDurations) => {
+  if (sort === 'title') {
+    return albums.toSorted((a, b) => a.title.localeCompare(b.title))
+  }
+  if (sort === 'duration') {
+    return albums.toSorted((a, b) => (albumDurations[a.id] || 0) - (albumDurations[b.id] || 0))
+  }
+  return albums
+}
+
+export const sortArtists = (artists, sort) => {
+  if (sort === 'title') {
+    return artists.toSorted((a, b) => a.name.localeCompare(b.name))
+  }
+  return artists
+}
