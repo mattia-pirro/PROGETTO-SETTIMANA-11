@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Button, Offcanvas } from 'react-bootstrap'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { ChevronLeft, ChevronRight, List, XLg } from 'react-bootstrap-icons'
 import SearchBar from './SearchBar'
 import MySidebarContent from './SidebarContent'
@@ -9,6 +9,17 @@ function MyNavbar() {
   const [query, setQuery] = useState('')
   const [showMenu, setShowMenu] = useState(false)
   const navigate = useNavigate()
+  const location = useLocation()
+  const [searchParams] = useSearchParams()
+  const searchedText = searchParams.get('q')
+
+  useEffect(() => {
+    if (location.pathname === '/search' && searchedText) {
+      setQuery(searchedText)
+    } else {
+      setQuery('')
+    }
+  }, [location.pathname, searchedText])
 
   const handleSubmit = (e) => {
     e.preventDefault()

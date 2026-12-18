@@ -10,9 +10,13 @@ export const searchTracks = createAsyncThunk('search/fetch', async (query, { sig
 export const fetchAlbumDurations = createAsyncThunk('search/fetchAlbumDurations', async (albumIds) => {
   const results = await Promise.all(
     albumIds.map(async (id) => {
-      const response = await fetch(`${DEEZER_URL}/album/${id}`)
-      const data = await checkData(response)
-      return { id: id, duration: data.duration }
+      try {
+        const response = await fetch(`${DEEZER_URL}/album/${id}`)
+        const data = await checkData(response)
+        return { id: id, duration: data.duration }
+      } catch {
+        return { id: id, duration: null }
+      }
     }),
   )
   return results
@@ -26,7 +30,9 @@ const searchSlice = createSlice({
     builder
       .addCase(fetchAlbumDurations.fulfilled, (state, action) => {
         action.payload.forEach((album) => {
-          state.albumDurations[album.id] = album.duration
+          if (album.duration !== null) {
+            state.albumDurations[album.id] = album.duration
+          }
         })
       })
       .addCase(searchTracks.pending, (state) => {

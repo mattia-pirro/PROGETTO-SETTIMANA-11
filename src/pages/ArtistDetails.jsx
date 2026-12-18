@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Button } from 'react-bootstrap'
 import { useParams } from 'react-router'
 import { useDispatch } from 'react-redux'
-import { ChevronDown, ChevronUp, PlayCircleFill } from 'react-bootstrap-icons'
+import { ChevronDown, ChevronUp, PlayCircleFill, Shuffle } from 'react-bootstrap-icons'
 import {
   useGetArtistAlbumsQuery,
   useGetArtistBioQuery,
@@ -28,6 +28,10 @@ function ArtistDetails() {
   const { data: bio } = useGetArtistBioQuery(artistName, { skip: artistName === '' })
   const [bioOpen, setBioOpen] = useState(false)
   const dispatch = useDispatch()
+
+  useEffect(() => {
+    setBioOpen(false)
+  }, [id])
 
   const toggleBio = () => {
     setBioOpen(!bioOpen)
@@ -77,7 +81,7 @@ function ArtistDetails() {
 
     let albumsRow = null
     if (albums.length > 0) {
-      albumsRow = <CarouselRow title="Album consigliati" items={albums} type="album" />
+      albumsRow = <CarouselRow key={id} title="Album consigliati" items={albums} type="album" />
     }
 
     let bioText = null
@@ -85,12 +89,20 @@ function ArtistDetails() {
       bioText = biography
     }
 
-    const playAll = () => {
+    const playFrom = (index) => {
       if (tracks.length === 0) {
         return
       }
-      dispatch(playQueue({ queue: tracks, index: 0 }))
-      dispatch(fetchGenre(tracks[0]))
+      dispatch(playQueue({ queue: tracks, index: index }))
+      dispatch(fetchGenre(tracks[index]))
+    }
+
+    const playAll = () => {
+      playFrom(0)
+    }
+
+    const playRandom = () => {
+      playFrom(Math.floor(Math.random() * tracks.length))
     }
 
     content = (
@@ -104,19 +116,31 @@ function ArtistDetails() {
           />
           <div style={{ minWidth: 0 }}>
             <span className="badge rounded-pill bg-spotify text-black mb-2">Artista</span>
-            <h1 className="display-5 fw-bold">{artist.name}</h1>
+            <h1 className="detail-title display-5 fw-bold">{artist.name}</h1>
             <p className="text-secondary mb-3">
               {genre}
               {artist.nb_fan.toLocaleString('it-IT')} ascoltatori
             </p>
-            <Button
-              variant="link"
-              className="play-button p-0 lh-1 text-spotify"
-              aria-label={`Riproduci ${artist.name}`}
-              onClick={playAll}
-            >
-              <PlayCircleFill className="display-4" />
-            </Button>
+            <div className="d-flex align-items-center gap-4">
+              <Button
+                variant="link"
+                className="play-button p-0 lh-1 text-spotify"
+                aria-label={`Riproduci ${artist.name}`}
+                onClick={playAll}
+              >
+                <PlayCircleFill className="display-4" />
+              </Button>
+              <Button
+                variant="link"
+                className="player-control p-0 lh-1 text-white"
+                aria-label={`Riproduci ${artist.name} in ordine casuale`}
+                onClick={playRandom}
+              >
+                <span className="shuffle-circle display-4 d-flex align-items-center justify-content-center rounded-circle">
+                  <Shuffle style={{ fontSize: '0.45em' }} />
+                </span>
+              </Button>
+            </div>
           </div>
         </div>
         <section className="mb-4">
@@ -131,7 +155,12 @@ function ArtistDetails() {
         <section style={{ marginBottom: '32px' }}>
           <div className="d-flex align-items-center gap-2 mb-2">
             <h2 className="h4 fw-bold m-0">Scopri di più</h2>
-            <Button variant="link" className="sidebar-favourite p-0 lh-1" aria-label="Mostra la biografia" onClick={toggleBio}>
+            <Button
+              variant="link"
+              className="sidebar-favourite p-0 lh-1"
+              aria-label="Mostra la biografia"
+              onClick={toggleBio}
+            >
               {arrow}
             </Button>
           </div>

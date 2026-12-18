@@ -6,5 +6,8 @@ export const checkData = async (response) => {
     throw new Error(`Errore ${response.status} nel caricamento dei dati`)
   }
   const result = await response.json()
+  if (result.error) {
+    throw new Error(`Errore nel caricamento dei dati: ${result.error.message}`)
+  }
   return result
 }

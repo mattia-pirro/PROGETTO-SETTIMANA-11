@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Button } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
-import { ChevronDown, ChevronUp, PlayCircleFill } from 'react-bootstrap-icons'
+import { ChevronDown, ChevronUp, PlayCircleFill, Shuffle } from 'react-bootstrap-icons'
 import { clearFavourites, selectFavourites, selectFavouritesCount, selectTotalDuration } from '../redux/favouritesSlice'
 import { playQueue } from '../redux/playerSlice'
 import { fetchGenre } from '../redux/recentSlice'
@@ -21,9 +21,17 @@ function Favourites() {
     setOpen(!open)
   }
 
+  const playFrom = (index) => {
+    dispatch(playQueue({ queue: tracks, index: index }))
+    dispatch(fetchGenre(tracks[index]))
+  }
+
   const playAll = () => {
-    dispatch(playQueue({ queue: tracks, index: 0 }))
-    dispatch(fetchGenre(tracks[0]))
+    playFrom(0)
+  }
+
+  const playRandom = () => {
+    playFrom(Math.floor(Math.random() * tracks.length))
   }
 
   const handleClear = () => {
@@ -51,6 +59,19 @@ function Favourites() {
           onClick={playAll}
         >
           <PlayCircleFill style={{ fontSize: '50px' }} />
+        </Button>
+        <Button
+          variant="link"
+          className="player-control p-0 lh-1 text-white"
+          aria-label="Riproduci i preferiti in ordine casuale"
+          onClick={playRandom}
+        >
+          <span
+            className="shuffle-circle d-flex align-items-center justify-content-center rounded-circle"
+            style={{ fontSize: '50px' }}
+          >
+            <Shuffle style={{ fontSize: '0.45em' }} />
+          </span>
         </Button>
         <Button
           variant="outline-light"

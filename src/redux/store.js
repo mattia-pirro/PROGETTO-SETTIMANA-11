@@ -14,7 +14,14 @@ const loadState = () => {
     if (!saved) {
       return undefined
     }
-    return JSON.parse(saved)
+    const state = JSON.parse(saved)
+    if (state.player) {
+      state.player = { ...state.player, isPlaying: false, playCount: 0 }
+      if (state.player.volume === undefined) {
+        state.player.volume = 50
+      }
+    }
+    return state
   } catch {
     return undefined
   }
@@ -24,10 +31,9 @@ const saveState = (state) => {
   try {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ favourites: state.favourites, recent: state.recent }),
+      JSON.stringify({ favourites: state.favourites, recent: state.recent, player: state.player }),
     )
-  } catch {
-  }
+  } catch {}
 }
 
 const store = configureStore({

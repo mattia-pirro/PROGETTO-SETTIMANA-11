@@ -50,12 +50,19 @@ export const sortTracks = (tracks, sort) => {
   return tracks
 }
 
+const getAlbumDuration = (album, albumDurations) => {
+  if (albumDurations[album.id] === undefined) {
+    return Number.MAX_SAFE_INTEGER
+  }
+  return albumDurations[album.id]
+}
+
 export const sortAlbums = (albums, sort, albumDurations) => {
   if (sort === 'title') {
     return albums.toSorted((a, b) => a.title.localeCompare(b.title))
   }
   if (sort === 'duration') {
-    return albums.toSorted((a, b) => (albumDurations[a.id] || 0) - (albumDurations[b.id] || 0))
+    return albums.toSorted((a, b) => getAlbumDuration(a, albumDurations) - getAlbumDuration(b, albumDurations))
   }
   return albums
 }
@@ -80,4 +87,12 @@ export const formatTotalDuration = (seconds) => {
     return `${hours} h ${minutes} min`
   }
   return `${minutes} min`
+}
+
+export const isPreviewExpired = (url) => {
+  const parts = url.split('exp=')
+  if (parts.length < 2) {
+    return false
+  }
+  return parseInt(parts[1]) < Date.now() / 1000 + 30
 }

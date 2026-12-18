@@ -13,7 +13,7 @@ function MyAlbum({ album }) {
       <p className="card-name fw-bold text-truncate mt-2 mb-0">{album.title}</p>
       <Link
         to={`/artista/${album.artist.id}`}
-        className="artist-link small text-secondary text-decoration-none"
+        className="artist-link d-block small text-secondary text-decoration-none text-truncate"
         onClick={(e) => e.stopPropagation()}
       >
         {album.artist.name}

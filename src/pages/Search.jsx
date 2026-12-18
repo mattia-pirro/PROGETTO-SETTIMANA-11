@@ -21,6 +21,10 @@ function Search() {
   const dispatch = useDispatch()
 
   useEffect(() => {
+    setSort('relevance')
+  }, [query])
+
+  useEffect(() => {
     if (!query) {
       return
     }
@@ -38,12 +42,12 @@ function Search() {
     .filter((id) => albumDurations[id] === undefined)
     .join(',')
 
-  useEffect(() => {
-    if (sort !== 'duration' || albumIds === '') {
-      return
+  const handleSort = (value) => {
+    setSort(value)
+    if (value === 'duration' && albumIds !== '') {
+      dispatch(fetchAlbumDurations(albumIds.split(',')))
     }
-    dispatch(fetchAlbumDurations(albumIds.split(',')))
-  }, [sort, albumIds, dispatch])
+  }
 
   if (!isLoading && !error && searchedQuery === query && list.length === 0) {
     return <NotFound />
@@ -79,7 +83,13 @@ function Search() {
             variant = 'success'
           }
           return (
-            <Button key={option.value} size="sm" variant={variant} className={className} onClick={() => setSort(option.value)}>
+            <Button
+              key={option.value}
+              size="sm"
+              variant={variant}
+              className={className}
+              onClick={() => handleSort(option.value)}
+            >
               {option.label}
             </Button>
           )

@@ -1,18 +1,24 @@
 import { Button } from 'react-bootstrap'
 import { Link } from 'react-router'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { PlayCircleFill } from 'react-bootstrap-icons'
 import FavouriteButton from './FavouriteButton'
-import { playQueue } from '../redux/playerSlice'
+import { playQueue, selectCurrentTrackId } from '../redux/playerSlice'
 import { fetchGenre } from '../redux/recentSlice'
 
 function MyTrack({ track, queue }) {
+  const currentTrackId = useSelector(selectCurrentTrackId)
   const dispatch = useDispatch()
 
   const handleClick = () => {
     const index = queue.findIndex((item) => item.id === track.id)
     dispatch(playQueue({ queue: queue, index: index }))
     dispatch(fetchGenre(track))
+  }
+
+  let titleClass = 'card-name fw-bold text-truncate mt-2 mb-0'
+  if (track.id === currentTrackId) {
+    titleClass = 'card-name fw-bold text-truncate mt-2 mb-0 text-spotify'
   }
 
   return (
@@ -30,10 +36,10 @@ function MyTrack({ track, queue }) {
           <FavouriteButton track={track} className="position-absolute top-0 end-0 m-2 fs-5" />
         </div>
       </div>
-      <p className="card-name fw-bold text-truncate mt-2 mb-0">{track.title}</p>
+      <p className={titleClass}>{track.title}</p>
       <Link
         to={`/artista/${track.artist.id}`}
-        className="artist-link small text-secondary text-decoration-none"
+        className="artist-link d-block small text-secondary text-decoration-none text-truncate"
         onClick={(e) => e.stopPropagation()}
       >
         {track.artist.name}

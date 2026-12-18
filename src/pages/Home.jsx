@@ -13,10 +13,14 @@ function Home() {
   const dispatch = useDispatch()
 
   const topGenres = getTopGenres(recent).join(',')
+  const loadedGenres = genres.map((genre) => genre.name).join(',')
 
   useEffect(() => {
+    if (loadedGenres === topGenres) {
+      return
+    }
     dispatch(fetchGenres(topGenres.split(',')))
-  }, [topGenres, dispatch])
+  }, [topGenres, loadedGenres, dispatch])
 
   let recentRow = null
   if (recent.length > 0) {
@@ -32,7 +36,7 @@ function Home() {
   let content
   if (isLoading && genres.length === 0) {
     content = <MySpinner />
-  } else if (error) {
+  } else if (error && genres.length === 0) {
     content = <MyAlert message={error} />
   } else {
     content = (

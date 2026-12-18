@@ -25,7 +25,46 @@ body {
 }
 
 .player {
-  left: 220px;
+  left: 240px;
+  height: 90px;
+}
+
+.page-content {
+  margin-bottom: 90px;
+}
+
+.player-cover {
+  width: 56px;
+  height: 56px;
+}
+
+.player-full {
+  display: flex;
+}
+
+.player-compact {
+  display: none;
+}
+
+@media (max-width: 767px), (min-width: 937px) and (max-width: 1099px) {
+  .player-full {
+    display: none;
+  }
+
+  .player-compact {
+    display: flex;
+  }
+}
+
+@media (max-width: 575px) {
+  .player-cover {
+    width: 40px;
+    height: 40px;
+  }
+
+  .detail-title {
+    font-size: 28px;
+  }
 }
 
 .menu-button {
@@ -50,12 +89,69 @@ body {
   .main-navbar {
     padding-left: 1rem !important;
     padding-right: 1rem !important;
-    gap: 0.5rem !important;
+    gap: 8px !important;
   }
 
   .navbar-buttons {
-    gap: 0.5rem !important;
+    gap: 8px !important;
   }
+}
+
+.player-control:hover {
+  color: #1db954 !important;
+}
+
+.player-option:hover {
+  color: #fff !important;
+}
+
+.player-option.active-option:hover {
+  color: #169c46 !important;
+}
+
+.with-dot {
+  position: relative;
+}
+
+.with-dot::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background-color: #1db954;
+}
+
+.volume-popover {
+  background-color: #282828;
+  border: none;
+}
+
+.volume-popover .popover-arrow::after {
+  border-top-color: #282828;
+}
+
+.vertical-range {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 12px;
+  height: 120px;
+}
+
+.vertical-range::-webkit-slider-runnable-track {
+  width: 4px;
+}
+
+.vertical-range::-webkit-slider-thumb {
+  margin-top: 0;
+  margin-left: -6px;
+}
+
+.vertical-range::-moz-range-track {
+  width: 4px;
 }
 
 .player-range::-webkit-slider-thumb {
@@ -149,6 +245,12 @@ body {
   color: #1db954;
 }
 
+.shuffle-circle {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor !important;
+}
+
 .play-button:hover,
 .play-button:active {
   color: #169c46 !important;
@@ -164,5 +266,11 @@ body {
 
 .search-input:focus {
   border-color: #1db954;
-  box-shadow: 0 0 0 0.25rem rgba(29, 185, 84, 0.35);
+  box-shadow: 0 0 0 4px rgba(29, 185, 84, 0.35);
+}
+
+.volume-1 path:nth-child(1),
+.volume-1 path:nth-child(2),
+.volume-2 path:nth-child(1) {
+  display: none;
 }

@@ -4,13 +4,14 @@ import { Link, NavLink } from 'react-router'
 import { useDispatch, useSelector } from 'react-redux'
 import { HouseDoorFill, HeartFill, ChevronDown, ChevronUp } from 'react-bootstrap-icons'
 import { removeFavourite } from '../redux/favouritesSlice'
-import { playQueue } from '../redux/playerSlice'
+import { playQueue, selectCurrentTrackId } from '../redux/playerSlice'
 import { fetchGenre } from '../redux/recentSlice'
 import logo from '../assets/spotify-logo.png'
 
 function MySidebarContent({ onNavigate }) {
   const [open, setOpen] = useState(false)
   const favourites = useSelector((state) => state.favourites.list)
+  const currentTrackId = useSelector(selectCurrentTrackId)
   const dispatch = useDispatch()
 
   const lastFavourites = favourites.slice(-12).reverse()
@@ -37,31 +38,37 @@ function MySidebarContent({ onNavigate }) {
     } else {
       content = (
         <ul className="list-unstyled mt-2 mb-0 d-flex flex-column gap-2">
-          {lastFavourites.map((track) => (
-            <OverlayTrigger
-              key={track.id}
-              placement="right"
-              overlay={
-                <Tooltip id={`tooltip-${track.id}`} className="sidebar-tooltip">
-                  {track.title} · {track.artist.name}
-                </Tooltip>
-              }
-            >
-              <li className="sidebar-favourite d-flex align-items-center justify-content-between gap-2 small">
-                <span className="text-truncate" role="button" onClick={() => playTrack(track)}>
-                  {track.title} - {track.artist.name}
-                </span>
-                <Button
-                  variant="link"
-                  className="p-0 text-spotify"
-                  aria-label={`Togli ${track.title} dai preferiti`}
-                  onClick={() => dispatch(removeFavourite(track.id))}
-                >
-                  <HeartFill />
-                </Button>
-              </li>
-            </OverlayTrigger>
-          ))}
+          {lastFavourites.map((track) => {
+            let itemClass = 'sidebar-favourite d-flex align-items-center justify-content-between gap-2 small'
+            if (track.id === currentTrackId) {
+              itemClass = 'sidebar-favourite d-flex align-items-center justify-content-between gap-2 small text-spotify'
+            }
+            return (
+              <OverlayTrigger
+                key={track.id}
+                placement="right"
+                overlay={
+                  <Tooltip id={`tooltip-${track.id}`} className="sidebar-tooltip">
+                    {track.title} · {track.artist.name}
+                  </Tooltip>
+                }
+              >
+                <li className={itemClass}>
+                  <span className="text-truncate" role="button" onClick={() => playTrack(track)}>
+                    {track.title} - {track.artist.name}
+                  </span>
+                  <Button
+                    variant="link"
+                    className="p-0 text-spotify"
+                    aria-label={`Togli ${track.title} dai preferiti`}
+                    onClick={() => dispatch(removeFavourite(track.id))}
+                  >
+                    <HeartFill />
+                  </Button>
+                </li>
+              </OverlayTrigger>
+            )
+          })}
         </ul>
       )
     }
@@ -74,12 +81,22 @@ function MySidebarContent({ onNavigate }) {
       </Link>
 
       <Nav className="flex-column gap-3">
-        <Nav.Link as={NavLink} to="/" onClick={onNavigate} className="sidebar-link d-flex align-items-center gap-2 p-0 fw-bold small">
+        <Nav.Link
+          as={NavLink}
+          to="/"
+          onClick={onNavigate}
+          className="sidebar-link d-flex align-items-center gap-2 p-0 fw-bold small"
+        >
           <HouseDoorFill className="fs-6" />
           Home
         </Nav.Link>
         <div className="d-flex align-items-center justify-content-between">
-          <Nav.Link as={NavLink} to="/preferiti" onClick={onNavigate} className="sidebar-link d-flex align-items-center gap-2 p-0 fw-bold small">
+          <Nav.Link
+            as={NavLink}
+            to="/preferiti"
+            onClick={onNavigate}
+            className="sidebar-link d-flex align-items-center gap-2 p-0 fw-bold small"
+          >
             <HeartFill className="fs-6" />
             Preferiti
             <span className="badge rounded-pill bg-spotify text-black">{favourites.length}</span>
@@ -92,10 +109,10 @@ function MySidebarContent({ onNavigate }) {
       {content}
 
       <div className="mt-auto d-flex flex-column gap-2 pt-4">
-        <Button variant="light" size="sm" className="rounded-pill fw-bold">
+        <Button variant="light" className="rounded-pill fw-bold">
           Sign Up
         </Button>
-        <Button variant="outline-light" size="sm" className="rounded-pill fw-bold">
+        <Button variant="outline-light" className="rounded-pill fw-bold">
           Login
         </Button>
         <p className="small text-secondary text-center mt-2 mb-0">Cookie Policy | Privacy</p>
