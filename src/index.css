@@ -53,3 +53,11 @@ body {
 .player-range::-moz-range-track {
   background-color: #4d4d4d;
 }
+
+.track-play {
+  opacity: 0;
+}
+
+.track-card:hover .track-play {
+  opacity: 1;
+}

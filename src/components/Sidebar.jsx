@@ -27,16 +27,16 @@ function MySidebar() {
     } else {
       content = (
         <ul className="list-unstyled mt-2 mb-0 d-flex flex-column gap-2">
-          {favourites.map((song) => (
-            <li key={song.id} className="d-flex align-items-center justify-content-between gap-2 small">
+          {favourites.map((track) => (
+            <li key={track.id} className="d-flex align-items-center justify-content-between gap-2 small">
               <span className="text-truncate">
-                {song.title} - {song.artist.name}
+                {track.title} - {track.artist.name}
               </span>
               <Button
                 variant="link"
                 className="p-0 text-spotify"
-                aria-label={`Togli ${song.title} dai preferiti`}
-                onClick={() => dispatch(removeFavourite(song.id))}
+                aria-label={`Togli ${track.title} dai preferiti`}
+                onClick={() => dispatch(removeFavourite(track.id))}
               >
                 <HeartFill />
               </Button>

@@ -5,12 +5,12 @@ const favouritesSlice = createSlice({
   initialState: { list: [] },
   reducers: {
     addFavourite: (state, action) => {
-      if (!state.list.find((song) => song.id === action.payload.id)) {
+      if (!state.list.find((track) => track.id === action.payload.id)) {
         state.list.push(action.payload)
       }
     },
     removeFavourite: (state, action) => {
-      state.list = state.list.filter((song) => song.id !== action.payload)
+      state.list = state.list.filter((track) => track.id !== action.payload)
     },
   },
 })
